@@ -39,10 +39,10 @@
 }%%
 flowchart TD
     user[User]
-    cf["Cloudflare<br/>(DNS · Proxy · Zero Trust Access)"]
+    cf["Cloudflare<br/>(DNS · Tunnel · Zero Trust Access)"]
     discord[Discord Webhook]
     user--HTTPS request<br/>(*.zerohertz.dev)-->cf
-    cf--80/443-->router
+    cf-.Outbound Tunnel.->cloudflared
 
     github[GitHub]
     click github "https://github.com/Zerohertz/k8s-on-premise" _blank
@@ -55,9 +55,11 @@ flowchart TD
     alertmanager-->discord
 
     subgraph Home
-        router["Router<br/>(80/443 → .201)"]
-        subgraph 0hz-controlplane["0hz-controlplane (Ubuntu 24.04 · 192.168.219.200)"]
-            ufw["UFW<br/>(10230/tcp, 1194/udp, 80/443)"]
+        router["Router<br/>(80/443 Closed)"]
+        subgraph 0hz-controlplane["0hz-controlplane (Ubuntu 26.04.1 · 192.168.219.200)"]
+            ufw["UFW<br/>(10230/tcp, 1194/udp only)"]
+            cloudflared["cloudflared (systemd)"]
+            cloudflared-->gateway
             fail2ban[Fail2Ban]
             ssh[SSH]
             openvpn["OpenVPN (tun0)"]
