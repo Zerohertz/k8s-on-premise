@@ -3,7 +3,7 @@
 kubectl apply -f metrics-server.yaml
 
 # ---------------------------- LOCAL-PATH ---------------------------- #
-kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.28/deploy/local-path-storage.yaml
+kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.39/deploy/local-path-storage.yaml
 kubectl apply -f local-path.yaml
 
 # ---------------------------- CILIUM LB-IPAM & GATEWAY API ---------------------------- #
