@@ -31,7 +31,7 @@ spec:
     - zerohertz.dev
   rules:
     - backendRefs:
-        - name: portal-service
+        - name: portal
           port: 3000
 ---
 # Protected by Cloudflare Zero Trust Access: argocd.zerohertz.dev
