@@ -6,21 +6,14 @@ kubectl apply -f metrics-server.yaml
 kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.28/deploy/local-path-storage.yaml
 kubectl apply -f local-path.yaml
 
-# ---------------------------- METALLB ---------------------------- #
-# https://metallb.universe.tf/installation/
-# Note: Cilium runs with kubeProxyReplacement: true (no kube-proxy ConfigMap patch needed).
-kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.14.8/config/manifests/metallb-native.yaml
-kubectl -n metallb-system rollout status deploy/controller --timeout=120s
-kubectl apply -f metallb.yaml
-
-# ---------------------------- TRAEFIK ---------------------------- #
-# helm repo add traefik https://helm.traefik.io/traefik
-# helm repo update
-# helm search repo traefik/traefik --versions | head -n 5
-# helm show values traefik/traefik --version 30.0.2 >traefik.yaml
-# helm uninstall traefik -n kube-system
-
-helm install traefik traefik/traefik -f traefik-values.yaml -n kube-system --version 30.0.2
+# ---------------------------- CILIUM LB-IPAM & GATEWAY API ---------------------------- #
+# Requires Gateway API v1.6.3 experimental CRDs + cert-manager v1.22.0
+# Cilium runs with kubeProxyReplacement: true, gatewayAPI.enabled: true, l2announcements.enabled: true, bpf.tproxy: true
+kubectl apply -f gateway/cilium-l2.yaml
+kubectl apply -f gateway/cluster-issuer.yaml
+kubectl apply -f gateway/reference-grant.yaml
+kubectl apply -f gateway/gateway.yaml
+kubectl apply -f gateway/httproutes.yaml
 
 # ---------------------------- OAUTH ---------------------------- #
 kubectl create namespace oauth

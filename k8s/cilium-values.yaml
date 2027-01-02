@@ -26,6 +26,9 @@ tunnelProtocol: vxlan
 gatewayAPI:
   enabled: true
 
+l2announcements:
+  enabled: true
+
 bpf:
   tproxy: true
 
