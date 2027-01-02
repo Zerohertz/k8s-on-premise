@@ -18,7 +18,7 @@ spec:
         namespaces:
           from: All
     - name: https-portal
-      hostname: zerohertz.xyz
+      hostname: zerohertz.dev
       protocol: HTTPS
       port: 443
       tls:
@@ -28,19 +28,8 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
-    - name: https-auth
-      hostname: auth.zerohertz.xyz
-      protocol: HTTPS
-      port: 443
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: tls-auth
-      allowedRoutes:
-        namespaces:
-          from: All
     - name: https-argocd
-      hostname: argocd.zerohertz.xyz
+      hostname: argocd.zerohertz.dev
       protocol: HTTPS
       port: 443
       tls:
@@ -51,7 +40,7 @@ spec:
         namespaces:
           from: All
     - name: https-airflow
-      hostname: airflow.zerohertz.xyz
+      hostname: airflow.zerohertz.dev
       protocol: HTTPS
       port: 443
       tls:
@@ -62,7 +51,7 @@ spec:
         namespaces:
           from: All
     - name: https-grafana
-      hostname: grafana.zerohertz.xyz
+      hostname: grafana.zerohertz.dev
       protocol: HTTPS
       port: 443
       tls:
@@ -73,7 +62,7 @@ spec:
         namespaces:
           from: All
     - name: https-prometheus
-      hostname: prometheus.zerohertz.xyz
+      hostname: prometheus.zerohertz.dev
       protocol: HTTPS
       port: 443
       tls:
@@ -84,7 +73,7 @@ spec:
         namespaces:
           from: All
     - name: https-alertmanager
-      hostname: alertmanager.zerohertz.xyz
+      hostname: alertmanager.zerohertz.dev
       protocol: HTTPS
       port: 443
       tls:
