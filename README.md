@@ -8,24 +8,25 @@
 
 </br>
 <div align = "center">
-    <img src="https://img.shields.io/badge/Kubernetes-v1.30.3-800A0A?style=for-the-badge&logo=Kubernetes&labelColor=326CE5&logoColor=white"/>
+    <img src="https://img.shields.io/badge/Kubernetes-v1.36.8-326CE5?style=for-the-badge&logo=Kubernetes&logoColor=white"/>
+    <img src="https://img.shields.io/badge/Cilium-1.20.6-F8C517?style=for-the-badge&logo=Cilium&logoColor=black"/>
     </br>
-    <a href = "https://zerohertz.xyz">
+    <a href = "https://zerohertz.dev">
         <img src="https://img.shields.io/badge/Zerohertz's%20Server-800a0a?style=for-the-badge&logo=data.ai&logoColor=white"/>
     </a>
 </div>
 </br>
 <div align="center">
 
-|   No.   | Stacks                                                                                                                                                                                                                                                                  | Features                                                                                                                                                                                                                                         |
-| :-----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| :zero:  | :o: [Kubelet](https://github.com/kubernetes/kubelet)</br>:o: [Kubeadm](https://github.com/kubernetes/kubeadm)</br>:o: [Kubectl](https://github.com/kubernetes/kubectl)</br>:o: [Calico](https://github.com/projectcalico/calico)                                        | :white_check_mark: 단일 node로 실행하므로 [master node의 `taint` 변경](https://github.com/Zerohertz/k8s-on-premise/blob/v1.30.3-4.Argo-CD/sh/install_k8s.sh#L52)                                                                                 |
-|  :one:  | :o: [Metrics Server](https://github.com/kubernetes-sigs/metrics-server)</br>:o: [Local Path Provisioner](https://github.com/rancher/local-path-provisioner)</br>:o: [MetalLB](https://github.com/metallb/metallb)</br>:o: [Traefik](https://github.com/traefik/traefik) | :white_check_mark: [thomseddon/traefik-forward-auth](https://github.com/thomseddon/traefik-forward-auth)를 통한 [Google OAuth](https://developers.google.com/identity/protocols/oauth2?hl=ko) Middleware                                         |
-|  :two:  | :o: [Argo CD](https://github.com/argoproj/argo-cd)                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                  |
-| :three: | :o: [Prometheus](https://github.com/prometheus/prometheus)</br>:o: [Grafana](https://github.com/grafana/grafana)                                                                                                                                                        | :white_check_mark: [Node Exporter Full](https://grafana.com/grafana/dashboards/1860-node-exporter-full/), [Traefik Official Kubernetes Dashboard](https://grafana.com/grafana/dashboards/17347-traefik-official-kubernetes-dashboard/) 사용 가능 |
-| :three: | :o: [Apache Airflow](https://github.com/apache/airflow)                                                                                                                                                                                                                 | :white_check_mark: [Kubernetes Executor](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/kubernetes.html) 사용                                                                                                      |
-| :three: | :o: [Nextcloud](https://github.com/nextcloud)                                                                                                                                                                                                                           | :white_check_mark: [Backend PostgreSQL 사용](https://zerohertz.github.io/home-server-cloud/#PostgreSQL)                                                                                                                                          |
-|  :art:  | :o: [@rldnd](https://github.com/rldnd)                                                                                                                                                                                                                                  | :white_check_mark: 모든 서비스를 한번에 접속할 수 있는 portal 추가</br>:white_check_mark: [GitHub Actions 및 Argo CD 기반 CI/CD 적용](https://zerohertz.github.io/cicd-init/)                                                                    |
+|   No.   | Stacks                                                                                                                                                                                                                                                                              | Features                                                                                                                                                                                                                 |
+| :-----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| :zero:  | :o: [Kubelet](https://github.com/kubernetes/kubelet)</br>:o: [Kubeadm](https://github.com/kubernetes/kubeadm)</br>:o: [Kubectl](https://github.com/kubernetes/kubectl)</br>:o: [Cilium](https://github.com/cilium/cilium) `1.20.6`                                                  | :white_check_mark: 단일 노드 실행 ([`install_k8s.sh`](sh/install_k8s.sh))</br>:white_check_mark: `kube-proxy` 대체 · `LB-IPAM` · `L2 Announcements` (`192.168.219.201–210`) · `Gateway API` (`bpf.tproxy: true`) · Hubble |
+|  :one:  | :o: [Metrics Server](https://github.com/kubernetes-sigs/metrics-server) `v0.9.2`</br>:o: [Local Path Provisioner](https://github.com/rancher/local-path-provisioner) `v0.0.39`</br>:o: [cert-manager](https://github.com/cert-manager/cert-manager) `v1.22.0`                       | :white_check_mark: Let's Encrypt HTTP-01 자동 TLS 발급</br>:white_check_mark: [Cloudflare Zero Trust Access](https://developers.cloudflare.com/cloudflare-one/) (Google OAuth)                                          |
+|  :two:  | :o: [Argo CD](https://github.com/argoproj/argo-cd) `v3.6.7`                                                                                                                                                                                                                         | :white_check_mark: GitOps 기반 7개 앱 자동 동기화                                                                                                                                                                       |
+| :three: | :o: [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts) `97.3.1`</br>:o: [Loki](https://github.com/grafana/loki) `7.8.0`</br>:o: [Alloy](https://github.com/grafana/alloy) `1.17.0`                                                                        | :white_check_mark: Prometheus `v3.17.0` · Grafana `13.4.1` · Alertmanager `v0.35.1` (Discord 알림)</br>:white_check_mark: 전체 네임스페이스 로그 수집 (Loki + Alloy)                                                   |
+| :three: | :o: [Apache Airflow](https://github.com/apache/airflow)                                                                                                                                                                                                                             | :white_check_mark: [Kubernetes Executor](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/kubernetes.html) 사용                                                                              |
+| :three: | :o: [Twingate](https://www.twingate.com/)                                                                                                                                                                                                                                           | :white_check_mark: 내부망 안전 접속 커넥터                                                                                                                                                                               |
+|  :art:  | :o: [server-portal](https://github.com/Zerohertz/server-portal)                                                                                                                                                                                                                     | :white_check_mark: 모든 서비스를 한번에 접속할 수 있는 포털 ([`https://zerohertz.dev`](https://zerohertz.dev))</br>:white_check_mark: GitHub Actions + Argo CD 자동 배포                                               |
 
 ```mermaid
 %%{
@@ -38,79 +39,65 @@
 }%%
 flowchart TD
     user[User]
-    dns[Domain Namer Server: GoDaddy]
-    user--Domain request</br />(service.zerohertz.xyz)-->dns
-    dns--DNS routing<br />(XXX.XXX.XXX.XXX)-->router
-    router--Port forwarding-->ingress
+    cf["Cloudflare<br/>(DNS · Proxy · Zero Trust Access)"]
+    discord[Discord Webhook]
+    user--HTTPS request<br/>(*.zerohertz.dev)-->cf
+    cf--80/443-->router
 
     github[GitHub]
     click github "https://github.com/Zerohertz/k8s-on-premise" _blank
-    github--Webhook</br />(argocd.zerohertz.xyz)-->dns
+    github--GitOps-->argo-cd-repo-server
 
+    router--UDP 11940-->openvpn
     router--Google 2FA-->fail2ban
     fail2ban-->ssh
 
-    slack[Slack Bot]
-    airflow-kubernetes-pod-operator-->slack
+    alertmanager-->discord
 
     subgraph Home
-        router["Router<br />(XXX.XXX.XXX.XXX)"]
-        subgraph 0hz-controlplane
+        router["Router<br/>(80/443 → .201)"]
+        subgraph 0hz-controlplane["0hz-controlplane (Ubuntu 24.04 · 192.168.219.200)"]
+            ufw["UFW<br/>(10230/tcp, 1194/udp, 80/443)"]
             fail2ban[Fail2Ban]
             ssh[SSH]
-            node-exporter[Node Exporter]
-            node-exporter-->prometheus
-            subgraph Kubernetes
-                kube-apiserver[kube-apiserver]
-                kube-scheduler[kube-scheduler]
-                kube-controller-manager[kube-controller-manager]
-                kubelet[Kubelet]
-                ingress[Ingress: Traefik]
-                cni[CNI: Calico]
+            openvpn["OpenVPN (tun0)"]
+            subgraph Kubernetes["Kubernetes v1.36.8 (Cilium 1.20.6)"]
+                gateway["Cilium Gateway API<br/>(VIP 192.168.219.201 · Envoy)"]
+                certmgr["cert-manager v1.22.0<br/>(Let's Encrypt)"]
+                hubble["Hubble UI"]
+                portal["server-portal"]
+                storage["Local Path Storage<br/>(v0.0.39)"]
 
-                argo-cd-application-controller-->kube-apiserver
-                airflow-triggerer-->kube-apiserver
-                kube-apiserver-->kube-scheduler
-                kube-apiserver-->kube-controller-manager
-                kube-scheduler-->kubelet
-                kube-controller-manager-->kubelet
+                certmgr-.TLS.->gateway
+                gateway-->portal
+                gateway-->argo-cd-server
+                gateway-->grafana
+                gateway-->prometheus
+                gateway-->alertmanager
+                gateway-->airflow-webserver
+                gateway-->hubble
+                gateway-->alloy
 
-                storage-class[Storage Class:<br/>Local Path Storage]
-
-                kubelet-.->Monitoring
-                kubelet-.->Airflow
-                kubelet-.->NextCloud
-                kubelet-.->airflow-kubernetes-pod-operator
-
-                ingress--Ingress-->argo-cd-server
-                ingress--Ingress-->prometheus
-                ingress--Ingress-->grafana
-                ingress--Ingress-->airflow-webserver
-                ingress--Ingress-->nextcloud
-
-                subgraph Argo-CD
+                subgraph Argo-CD["Argo CD v3.6.7"]
                     argo-cd-server[Server]
-                    argo-cd-dex-server[Dex Server]
                     argo-cd-repo-server[Repo Server]
                     argo-cd-application-controller[Application Controller]
-                    argo-cd-applicationset-controller[ApplicationSet Controller]
-                    argo-cd-notifications-controller[Notifications Controller]
                     argo-cd-db[(Redis)]
-                    argo-cd-server-->argo-cd-dex-server
                     argo-cd-server-->argo-cd-repo-server
-                    argo-cd-server--Sync Apps-->argo-cd-application-controller
-                    argo-cd-server-->argo-cd-applicationset-controller
-                    argo-cd-server-->argo-cd-notifications-controller
+                    argo-cd-server-->argo-cd-application-controller
                     argo-cd-repo-server-->argo-cd-db
-                    argo-cd-application-controller-->argo-cd-repo-server
-                    argo-cd-applicationset-controller-->argo-cd-repo-server
-                    argo-cd-notifications-controller--Monitors Events-->argo-cd-server
                 end
 
-                subgraph Monitoring
-                    prometheus[Prometheus]
-                    grafana[Grafana]
+                subgraph Monitoring["Monitoring & Logging"]
+                    prometheus[Prometheus v3.17.0]
+                    grafana[Grafana 13.4.1]
+                    alertmanager[Alertmanager v0.35.1]
+                    loki[Loki 3.6.21]
+                    alloy[Alloy v1.23.0]
                     prometheus-->grafana
+                    prometheus-->alertmanager
+                    alloy-->loki
+                    loki-->grafana
                 end
 
                 subgraph Airflow
@@ -118,38 +105,41 @@ flowchart TD
                     airflow-db[(PostgreSQL)]
                     airflow-statsd[statsd]
                     airflow-triggerer[triggerer]
-                    airflow-kubernetes-pod-operator[KubernetesPodOperator]
                     airflow-webserver-->airflow-db
                     airflow-webserver-->airflow-statsd
                     airflow-webserver-->airflow-triggerer
-                end
-
-                subgraph NextCloud
-                    nextcloud[NextCloud]
-                    nextcloud-db[(PostgreSQL)]
-                    nextcloud-->nextcloud-db
                 end
             end
         end
     end
     style user fill:#800a0a,color:#fff,stroke:#000
-    style dns fill:#1BDBDB,stroke:#000
+    style cf fill:#F38020,color:#fff,stroke:#000
     style github fill:#000,color:#fff,stroke:#000
-    style slack fill:#4A154B,color:#fff,stroke:#000
+    style discord fill:#5865F2,color:#fff,stroke:#000
     style 0hz-controlplane fill:#f0a0a0,stroke:#800a0a
     style Kubernetes fill:#82ACF5,stroke:#326CE5
     style Argo-CD fill:#EF7B4D,stroke:#EF7B4D
     style Monitoring fill:#F6A26C,stroke:#E6522C
     style Airflow fill:#71BCFE,stroke:#017CEE
-    style NextCloud fill:#30A2F9,stroke:#0082C9
 ```
 
 </div>
 
-- 모든 서비스는 `https://${SERVICE}.${DDNS}`에 Argo CD로 배포됩니다.
+## 서비스 URL (`*.zerohertz.dev`)
+
+| 서비스 | URL | 인증 |
+| --- | --- | --- |
+| Portal | https://zerohertz.dev | Public |
+| Argo CD | https://argocd.zerohertz.dev | Cloudflare Access |
+| Airflow | https://airflow.zerohertz.dev | Cloudflare Access |
+| Grafana | https://grafana.zerohertz.dev | Cloudflare Access |
+| Prometheus | https://prometheus.zerohertz.dev | Cloudflare Access |
+| Alertmanager | https://alertmanager.zerohertz.dev | Cloudflare Access |
+| Loki | https://grafana.zerohertz.dev/explore | Cloudflare Access |
+| Alloy | https://alloy.zerohertz.dev | Cloudflare Access |
+| Hubble | https://hubble.zerohertz.dev | Cloudflare Access |
 
 <div align="center">
   <img width="2515" alt="argo-cd" src="https://github.com/user-attachments/assets/4b4c18cb-96a6-471d-b0dc-f21aeeb6781a">
   <img width="2515" alt="portal" src="https://github.com/user-attachments/assets/c64b57ab-76b7-4382-b76b-172cb3fa34bd">
-  <img width="2515" alt="traefik" src="https://github.com/user-attachments/assets/8122765c-6034-4151-a39b-6829bd603ead">
 </div>
