@@ -12,7 +12,17 @@ operator:
   prometheus:
     enabled: true
     serviceMonitor:
-      enabled: false
+      enabled: true
+      labels:
+        release: kube-prometheus-stack
+
+envoy:
+  prometheus:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      labels:
+        release: kube-prometheus-stack
 
 ipam:
   mode: cluster-pool
@@ -46,11 +56,14 @@ hubble:
       - flow
       - icmp
       - http
-    # Enable after Argo CD installs kube-prometheus-stack CRDs (Step 6)
     serviceMonitor:
-      enabled: false
+      enabled: true
+      labels:
+        release: kube-prometheus-stack
 
 prometheus:
   enabled: true
   serviceMonitor:
-    enabled: false
+    enabled: true
+    labels:
+      release: kube-prometheus-stack
