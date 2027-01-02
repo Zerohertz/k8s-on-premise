@@ -8,14 +8,9 @@ kubectl apply -f local-path.yaml
 
 # ---------------------------- METALLB ---------------------------- #
 # https://metallb.universe.tf/installation/
+# Note: Cilium runs with kubeProxyReplacement: true (no kube-proxy ConfigMap patch needed).
 kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.14.8/config/manifests/metallb-native.yaml
-kubectl get configmap kube-proxy -n kube-system -o yaml |
-	sed -e "s/strictARP: false/strictARP: true/" |
-	kubectl apply -f - -n kube-system
-
-echo "IS 'metallb-system' Done?"
-read GO
-
+kubectl -n metallb-system rollout status deploy/controller --timeout=120s
 kubectl apply -f metallb.yaml
 
 # ---------------------------- TRAEFIK ---------------------------- #
