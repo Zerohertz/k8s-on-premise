@@ -11,13 +11,8 @@ kubectl apply -f local-path.yaml
 # Cilium runs with kubeProxyReplacement: true, gatewayAPI.enabled: true, l2announcements.enabled: true, bpf.tproxy: true
 kubectl apply -f gateway/cilium-l2.yaml
 kubectl apply -f gateway/cluster-issuer.yaml
-kubectl apply -f gateway/reference-grant.yaml
 kubectl apply -f gateway/gateway.yaml
 kubectl apply -f gateway/httproutes.yaml
-
-# ---------------------------- OAUTH ---------------------------- #
-kubectl create namespace oauth
-kubectl apply -f oauth.yaml
 
 # ---------------------------- NGINX ---------------------------- #
 # helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx

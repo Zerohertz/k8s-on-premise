@@ -34,7 +34,7 @@ spec:
         - name: portal-service
           port: 3000
 ---
-# OAuth-protected (temporary until Cloudflare Access is active): argocd.zerohertz.dev
+# Protected by Cloudflare Zero Trust Access: argocd.zerohertz.dev
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -48,30 +48,11 @@ spec:
   hostnames:
     - argocd.zerohertz.dev
   rules:
-    - filters:
-        - type: ExternalAuth
-          externalAuth:
-            protocol: HTTP
-            backendRef:
-              name: forward-auth
-              namespace: oauth
-              port: 4181
-            http:
-              allowedHeaders:
-                - Host
-                - Cookie
-                - Authorization
-                - X-Forwarded-Host
-                - X-Forwarded-Proto
-                - X-Forwarded-Uri
-                - X-Forwarded-Method
-              allowedResponseHeaders:
-                - X-Forwarded-User
-      backendRefs:
+    - backendRefs:
         - name: argo-cd-argocd-server
           port: 80
 ---
-# OAuth-protected (temporary until Cloudflare Access is active): airflow.zerohertz.dev
+# Protected by Cloudflare Zero Trust Access: airflow.zerohertz.dev
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -85,30 +66,11 @@ spec:
   hostnames:
     - airflow.zerohertz.dev
   rules:
-    - filters:
-        - type: ExternalAuth
-          externalAuth:
-            protocol: HTTP
-            backendRef:
-              name: forward-auth
-              namespace: oauth
-              port: 4181
-            http:
-              allowedHeaders:
-                - Host
-                - Cookie
-                - Authorization
-                - X-Forwarded-Host
-                - X-Forwarded-Proto
-                - X-Forwarded-Uri
-                - X-Forwarded-Method
-              allowedResponseHeaders:
-                - X-Forwarded-User
-      backendRefs:
+    - backendRefs:
         - name: airflow-webserver
           port: 8080
 ---
-# OAuth-protected (temporary until Cloudflare Access is active): grafana.zerohertz.dev
+# Protected by Cloudflare Zero Trust Access: grafana.zerohertz.dev
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -122,30 +84,11 @@ spec:
   hostnames:
     - grafana.zerohertz.dev
   rules:
-    - filters:
-        - type: ExternalAuth
-          externalAuth:
-            protocol: HTTP
-            backendRef:
-              name: forward-auth
-              namespace: oauth
-              port: 4181
-            http:
-              allowedHeaders:
-                - Host
-                - Cookie
-                - Authorization
-                - X-Forwarded-Host
-                - X-Forwarded-Proto
-                - X-Forwarded-Uri
-                - X-Forwarded-Method
-              allowedResponseHeaders:
-                - X-Forwarded-User
-      backendRefs:
+    - backendRefs:
         - name: kube-prometheus-stack-grafana
           port: 80
 ---
-# OAuth-protected (temporary until Cloudflare Access is active): prometheus.zerohertz.dev
+# Protected by Cloudflare Zero Trust Access: prometheus.zerohertz.dev
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -159,30 +102,11 @@ spec:
   hostnames:
     - prometheus.zerohertz.dev
   rules:
-    - filters:
-        - type: ExternalAuth
-          externalAuth:
-            protocol: HTTP
-            backendRef:
-              name: forward-auth
-              namespace: oauth
-              port: 4181
-            http:
-              allowedHeaders:
-                - Host
-                - Cookie
-                - Authorization
-                - X-Forwarded-Host
-                - X-Forwarded-Proto
-                - X-Forwarded-Uri
-                - X-Forwarded-Method
-              allowedResponseHeaders:
-                - X-Forwarded-User
-      backendRefs:
+    - backendRefs:
         - name: kube-prometheus-stack-prometheus
           port: 9090
 ---
-# OAuth-protected (temporary until Cloudflare Access is active): alertmanager.zerohertz.dev
+# Protected by Cloudflare Zero Trust Access: alertmanager.zerohertz.dev
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -196,25 +120,6 @@ spec:
   hostnames:
     - alertmanager.zerohertz.dev
   rules:
-    - filters:
-        - type: ExternalAuth
-          externalAuth:
-            protocol: HTTP
-            backendRef:
-              name: forward-auth
-              namespace: oauth
-              port: 4181
-            http:
-              allowedHeaders:
-                - Host
-                - Cookie
-                - Authorization
-                - X-Forwarded-Host
-                - X-Forwarded-Proto
-                - X-Forwarded-Uri
-                - X-Forwarded-Method
-              allowedResponseHeaders:
-                - X-Forwarded-User
-      backendRefs:
+    - backendRefs:
         - name: kube-prometheus-stack-alertmanager
           port: 9093
