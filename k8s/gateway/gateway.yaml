@@ -94,3 +94,14 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    - name: https-alloy
+      hostname: alloy.zerohertz.dev
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-alloy
+      allowedRoutes:
+        namespaces:
+          from: All
