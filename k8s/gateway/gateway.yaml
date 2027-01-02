@@ -1,0 +1,110 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: cilium-gateway
+  namespace: kube-system
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  gatewayClassName: cilium
+  infrastructure:
+    annotations:
+      metallb.universe.tf/loadBalancerIPs: 192.168.219.201
+  addresses:
+    - type: IPAddress
+      value: 192.168.219.201
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https-portal
+      hostname: zerohertz.xyz
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-portal
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https-auth
+      hostname: auth.zerohertz.xyz
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-auth
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https-argocd
+      hostname: argocd.zerohertz.xyz
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-argocd
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https-airflow
+      hostname: airflow.zerohertz.xyz
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-airflow
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https-grafana
+      hostname: grafana.zerohertz.xyz
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-grafana
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https-prometheus
+      hostname: prometheus.zerohertz.xyz
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-prometheus
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https-alertmanager
+      hostname: alertmanager.zerohertz.xyz
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-alertmanager
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https-wedding
+      hostname: wedding.zerohertz.xyz
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-wedding
+      allowedRoutes:
+        namespaces:
+          from: All

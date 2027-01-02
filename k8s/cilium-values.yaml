@@ -23,6 +23,12 @@ ipam:
 routingMode: tunnel
 tunnelProtocol: vxlan
 
+gatewayAPI:
+  enabled: true
+
+bpf:
+  tproxy: true
+
 hubble:
   enabled: true
   relay:
