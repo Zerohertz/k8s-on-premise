@@ -94,14 +94,3 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
-    - name: https-wedding
-      hostname: wedding.zerohertz.xyz
-      protocol: HTTPS
-      port: 443
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: tls-wedding
-      allowedRoutes:
-        namespaces:
-          from: All
