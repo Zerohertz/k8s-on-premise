@@ -83,3 +83,14 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    - name: https-hubble
+      hostname: hubble.zerohertz.dev
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tls-hubble
+      allowedRoutes:
+        namespaces:
+          from: All
