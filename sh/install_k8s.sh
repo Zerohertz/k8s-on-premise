@@ -35,15 +35,18 @@ EOF
 sudo sysctl --system
 sysctl net.ipv4.ip_forward
 
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
-deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.36/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 sudo apt-get update
 sudo apt-get install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
 sudo systemctl enable --now kubelet
 
-sudo kubeadm init --pod-network-cidr=192.168.0.0/16
+sudo kubeadm init \
+  --pod-network-cidr=10.244.0.0/16 \
+  --service-cidr=10.96.0.0/12 \
+  --skip-phases=addon/kube-proxy \
+  --apiserver-advertise-address=192.168.219.200
 
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
@@ -51,4 +54,8 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 kubectl taint node ${HOST} node-role.kubernetes.io/control-plane:NoSchedule-
 
-kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml
+helm repo add cilium https://helm.cilium.io/
+helm repo update cilium
+helm upgrade --install cilium cilium/cilium --version 1.20.6 \
+  -n kube-system \
+  -f k8s/cilium-values.yaml
